@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>JUEGO — Fútbol total</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">J</span><b>JUEGO</b></div>
+      <div class="matchbar">
+        <div class="team team-a"><span class="crest crest-a">AR</span><strong>Aurora</strong></div>
+        <div class="score"><span id="scoreA">2</span><span class="dash">:</span><span id="scoreB">1</span></div>
+        <div class="team team-b"><strong>Racing</strong><span class="crest crest-b">RC</span></div>
+      </div>
+      <div class="clock"><span id="clock">64:18</span><small>2ª PARTE</small></div>
+    </header>
+
+    <section class="match-layout">
+      <aside class="panel left-panel">
+        <div class="panel-title">PARTIDO</div>
+        <div class="stat"><span>Posesión</span><div class="possession"><i id="possA"></i><i id="possB"></i></div><strong id="posText">58% 42%</strong></div>
+        <div class="stat"><span>Tiros</span><strong id="shots">12 8</strong></div>
+        <div class="stat"><span>A puerta</span><strong id="onTarget">5 3</strong></div>
+        <div class="stat"><span>Faltas</span><strong id="fouls">7 9</strong></div>
+        <div class="weather"><div class="weather-icon">☀</div><div><b>26°C</b><small>Hierba seca</small></div></div>
+      </aside>
+
+      <section class="pitch-wrap">
+        <canvas id="pitch" aria-label="Campo de fútbol"></canvas>
+        <div class="radar" id="radar"></div>
+        <div class="event-toast" id="eventToast"><span id="eventIcon">◉</span><div><b id="eventTitle">Posesión clara</b><small id="eventText">Aurora construye por banda</small></div></div>
+      </section>
+
+      <aside class="panel right-panel">
+        <div class="panel-title">ÁRBITRO <span class="live-dot">EN DIRECTO</span></div>
+        <div class="ref-card">
+          <div class="ref-avatar">JS</div>
+          <div><small>ÁRBITRO PRINCIPAL</small><b>J. Sánchez</b></div>
+          <div class="fairness" id="fairness">8.7</div>
+        </div>
+        <div class="decision" id="decision">
+          <small>ÚLTIMA DECISIÓN</small>
+          <b id="decisionTitle">Juego limpio</b>
+          <p id="decisionText">Contacto normal · sin falta</p>
+        </div>
+        <div class="cards">
+          <div><span class="card-mini yellow"></span><b id="yellowA">1</b><small>AURORA</small></div>
+          <div><span class="card-mini red"></span><b id="redA">0</b><small>EXPULSIONES</small></div>
+          <div><span class="card-mini yellow dark"></span><b id="yellowB">2</b><small>RACING</small></div>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="controls">
+      <div class="control-hints">
+        <span><kbd>WASD</kbd> Mover</span>
+        <span><kbd>E</kbd> Pisar / pasar</span>
+        <span><kbd>F</kbd> Entrada</span>
+        <span><kbd>Espacio</kbd> Chutar</span>
+        <span><kbd>Shift</kbd> Sprint</span>
+      </div>
+      <button id="pauseBtn" class="pause-btn">Ⅱ</button>
+    </footer>
+  </main>
+
+  <div class="touch-controls" id="touchControls">
+    <div class="dpad" id="dpad"><button data-key="w">▲</button><button data-key="a">◀</button><button data-key="d">▶</button><button data-key="s">▼</button></div>
+    <div class="actionpad"><button class="pass" data-key="e">PASAR</button><button class="tackle" data-key="f">ENTRADA</button><button class="shoot" data-key=" ">CHUTAR</button></div>
+  </div>
+
+  <div class="pause-overlay" id="pauseOverlay">
+    <div class="pause-card"><small>JUEGO PAUSADO</small><h2>Descansa 11 segundos</h2><button id="resumeBtn">CONTINUAR</button></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
